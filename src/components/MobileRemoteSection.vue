@@ -163,12 +163,10 @@ function scheduleWebAutoRecovery(): boolean {
       webAutoRetries.value >= WEB_AUTO_RETRY_LIMIT ||
       !webNeedsAutoRecovery()
     ) {
+      webAutoRecovering.value = false;
       return;
     }
-    if (busy.value || startingWeb.value) {
-      scheduleWebAutoRecovery();
-      return;
-    }
+    if (busy.value || startingWeb.value) return;
     webAutoRetries.value += 1;
     void startWeb({ auto: true });
   }, delay);
@@ -482,7 +480,6 @@ async function startWeb(options: { auto?: boolean } = {}): Promise<void> {
     startingWeb.value = false;
     startingTimer = undefined;
     if (web.value.state === "idle") {
-      if (showWebDialog.value && scheduleWebAutoRecovery()) return;
       webAutoRecovering.value = false;
       actionError.value = t("操作没有完成，请稍后重试。");
     }

@@ -1,3 +1,28 @@
+
+> **个人改造说明：小米 RC001 / RC003 与 Chromecast 双遥控器支持**
+>
+> 本仓库是 [GetSayAll/remote-mic-app-windows](https://github.com/GetSayAll/remote-mic-app-windows) 的个人改造仓库。以下改造内容位于 README 最上方，官方原版说明保留在分隔线之后。
+
+## 本仓库的改造
+
+- **双遥控器同时在线**：小米 RC001 / RC003 与 Chromecast Remote 可以同时保持连接。连接其中一支不会断开另一支，启动时也会自动恢复两支已保存的遥控器。
+- **普通按键各自映射**：两支遥控器的普通按键随时可用，并分别使用各自的按键配置。按键映射页为每支遥控器提供独立标签页，可分别查看、修改和保存，互不覆盖。
+- **语音先按先得**：先发起语音输入的一支独占语音通道，另一支的语音请求会被忽略。当前语音结束后才允许另一支接管，不会混入两路声音。
+- **连接状态更清晰**：连接页逐支显示在线遥控器、电量、连接与语音状态，并可切换当前显示的设备。
+
+### 测试构建下载
+
+- [SayAll Windows 1.9.95 双遥控器版安装包](https://github.com/hackwu-55/remote-mic-app-windows/releases/tag/v1.9.95-dual-remote.1)
+- 文件名：`SayAll-Windows-1.9.95-dual-remote-x64-setup.exe`
+- SHA-256：`81f19931261ea0aa1bae380fc76362001e37a94665d1facb3591482cae682040`
+- 对应源码分支：[`feat/windows-concurrent-remotes`](https://github.com/hackwu-55/remote-mic-app-windows/tree/feat/windows-concurrent-remotes)
+- 向上游提交的 PR：[GetSayAll/remote-mic-app-windows#609](https://github.com/GetSayAll/remote-mic-app-windows/pull/609)
+
+> [!NOTE]
+> 此安装包为未签名的本地测试构建，Windows SmartScreen 可能提示未知发布者。自动化测试已覆盖双通道绑定、按键映射路由与语音互斥；实体遥控器的按键和语音按压仍需人工实测。正式发布、代码签名和自动更新请以官方仓库为准。
+
+---
+
 # 无线麦 SayAll for Windows
 
 <p align="center">
